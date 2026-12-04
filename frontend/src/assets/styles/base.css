@@ -1,0 +1,146 @@
+/* Reset, base element styles, app-layout tokens, accessibility floor.
+   Depends on the token layer (tokens/*.css). */
+
+:root {
+  /* App-layout tokens the design system doesn't define */
+  --sidebar-width: 240px;
+  /* 60px bar + the iOS status-bar inset (env resolves to 0 on desktop / non-notch),
+     so every consumer reserves the real space the top bar occupies. */
+  --topbar-height: calc(60px + env(safe-area-inset-top, 0px));
+  /* True rendered height of the mobile bottom nav (icon + label + padding).
+     Was 60px, which understated reality (~75px) — anything offset by this
+     token (toasts, the meeting chat dock) overlapped the nav. The nav itself
+     min-heights to this token so they can't drift apart. */
+  --bottomnav-height: 76px;
+  --content-max-width: 1200px;
+  --readable-max-width: 680px;
+
+  /* Z-index scale */
+  --z-base: 0;
+  --z-sticky: 1100;
+  --z-dropdown: 1150;
+  --z-drawer: 1200;
+  --z-modal: 1300;
+  --z-toast: 1400;
+  --z-tooltip: 1500;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  /* Both forms: Android Chrome's text-inflation tracks the unprefixed property */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--surface-app);
+  color: var(--text-body);
+  font: var(--text-body-md);
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-strong);
+  font-family: var(--font-display);
+}
+
+img, svg {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+button {
+  font-family: var(--font-ui);
+  cursor: pointer;
+}
+
+input, textarea, select {
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+}
+
+/* Inline error banner — shared by views that surface API failures */
+.banner-error {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--red-100);
+  color: #a12a1f;
+  font: var(--text-body-sm);
+}
+
+/* Brand-signature eyebrow: uppercase, wide-tracked Geist */
+.label {
+  font: var(--text-caption);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-wide);
+  color: var(--text-muted);
+}
+
+/* Accessibility floor */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--ring-width) var(--ring-color);
+  border-radius: var(--radius-sm);
+}
+
+/* Visually hidden until focused — for the skip-to-content link */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link:focus {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: var(--z-toast);
+  width: auto;
+  height: auto;
+  margin: 0;
+  clip: auto;
+  padding: var(--space-2) var(--space-4);
+  background: var(--navy-900);
+  color: var(--text-on-navy);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  font-weight: var(--fw-semibold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

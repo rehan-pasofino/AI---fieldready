@@ -1,0 +1,64 @@
+/* ============================================================
+   AICG — Typography tokens
+   Geist        → display, headings, UI, numerals, labels.
+                  Brand voice sets headlines in Geist, often
+                  UPPERCASE and tight; the tagline lockup is
+                  uppercase with wide tracking.
+   Nunito Sans  → long-form body, descriptions, dense reading.
+   ============================================================ */
+
+:root {
+  /* Families */
+  --font-display: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-ui:      'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body:    'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:    ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Weights */
+  --fw-light:    300; /* @kind font */
+  --fw-regular:  400; /* @kind font */
+  --fw-medium:   500; /* @kind font */
+  --fw-semibold: 600; /* @kind font */
+  --fw-bold:     700; /* @kind font */
+  --fw-black:    900; /* @kind font */
+
+  /* Type scale (px) — 1.25 major-third-ish, tuned for UI density */
+  --fs-3xs: 11px;
+  --fs-2xs: 12px;
+  --fs-xs:  13px;
+  --fs-sm:  14px;
+  --fs-md:  16px;   /* base */
+  --fs-lg:  18px;
+  --fs-xl:  22px;
+  --fs-2xl: 28px;
+  --fs-3xl: 36px;
+  --fs-4xl: 48px;
+  --fs-5xl: 64px;
+  --fs-6xl: 84px;
+
+  /* Line heights */
+  --lh-tight:   1.05; /* @kind font */
+  --lh-snug:    1.2; /* @kind font */
+  --lh-normal:  1.45; /* @kind font */
+  --lh-relaxed: 1.65; /* @kind font */
+
+  /* Letter spacing */
+  --ls-tight:   -0.02em; /* @kind font */
+  --ls-snug:    -0.01em; /* @kind font */
+  --ls-normal:  0; /* @kind font */
+  --ls-wide:    0.08em; /* @kind font */
+  /* --ls-wider: uppercase eyebrows / tagline */
+  --ls-wider:   0.16em; /* @kind font */
+
+  /* ---- Semantic roles ---- */
+  --text-display:  var(--fw-bold) var(--fs-5xl)/var(--lh-tight) var(--font-display);
+  --text-h1:       var(--fw-bold) var(--fs-4xl)/var(--lh-tight) var(--font-display);
+  --text-h2:       var(--fw-semibold) var(--fs-3xl)/var(--lh-snug) var(--font-display);
+  --text-h3:       var(--fw-semibold) var(--fs-2xl)/var(--lh-snug) var(--font-display);
+  --text-h4:       var(--fw-semibold) var(--fs-xl)/var(--lh-snug) var(--font-display);
+  --text-body-lg:  var(--fw-regular) var(--fs-lg)/var(--lh-relaxed) var(--font-body);
+  --text-body-md:  var(--fw-regular) var(--fs-md)/var(--lh-normal) var(--font-body);
+  --text-body-sm:  var(--fw-regular) var(--fs-sm)/var(--lh-normal) var(--font-body);
+  --text-label:    var(--fw-medium) var(--fs-sm)/var(--lh-snug) var(--font-ui);
+  --text-caption:  var(--fw-regular) var(--fs-2xs)/var(--lh-normal) var(--font-ui);
+}

@@ -1,0 +1,89 @@
+/* ============================================================
+   AICG — Color tokens
+   Sourced from the AICG brand vectors:
+     Navy   #081333   (brand "Deep Navy")
+     Orange #e74715   (brand "Signal Orange")
+     Paper  #f2f3f7   (brand "Paper")
+   Deep navy is the primary surface; orange is the single, decisive
+   accent; paper/white carry text and light surfaces. Neutrals are
+   tuned cool to sit against the navy. Semantics are derived to feel
+   native to a construction field-ops context (status, safety).
+   ============================================================ */
+
+:root {
+  /* ---- Brand core ---- */
+  --navy-950: #050d24;
+  --navy-900: #081333;   /* primary brand navy */
+  --navy-850: #0d1a3f;
+  --navy-800: #121f47;
+  --navy-700: #1c2a56;   /* raised panel on navy */
+  --navy-600: #29385f;   /* borders / hairlines on navy */
+  --navy-500: #3a4a72;
+
+  --orange-700: #a82f0c;
+  --orange-600: #c93a0f;  /* pressed */
+  --orange-500: #e74715;  /* primary brand orange */
+  --orange-400: #f0623a;  /* hover / lift */
+  --orange-300: #f68a68;
+  --orange-100: #fde3d8;  /* tint surface */
+  --orange-050: #fdf1eb;
+
+  /* ---- Paper & neutrals (cool) ---- */
+  --white:      #ffffff;
+  --paper:      #f2f3f7;  /* brand off-white */
+  --neutral-50:  #f4f5f8;
+  --neutral-100: #e8eaf0;
+  --neutral-200: #d6dae3;
+  --neutral-300: #b9c0cd;
+  --neutral-400: #949dae;
+  --neutral-500: #6c7789;
+  --neutral-600: #4d5769;
+  --neutral-700: #363f4f;
+  --neutral-800: #232b39;
+  --neutral-900: #141a26;
+
+  /* ---- Semantic status (field ops) ---- */
+  --green-500:  #1f9d63;  /* on-track / safe */
+  --green-100:  #dcf3e7;
+  --amber-500:  #e0a010;  /* attention / pending */
+  --amber-100:  #fbeecb;
+  --red-500:    #d33a2c;  /* blocked / hazard */
+  --red-100:    #fadad6;
+  --blue-500:   #2f6fd0;  /* informational */
+  --blue-100:   #dbe7f9;
+
+  /* ============================================================
+     Semantic aliases — reference these in product UI
+     ============================================================ */
+
+  /* Surfaces */
+  --surface-app:        var(--paper);        /* app canvas (light mode) */
+  --surface-card:       var(--white);        /* raised card on light */
+  --surface-sunken:     var(--neutral-100);  /* wells, inputs track */
+  --surface-inverse:    var(--navy-900);     /* dark hero / navy panel */
+  --surface-inverse-2:  var(--navy-700);     /* raised panel on navy */
+  --surface-accent:     var(--orange-500);
+  --surface-accent-soft:var(--orange-050);
+
+  /* Text */
+  --text-strong:    var(--navy-900);   /* headings on light */
+  --text-body:      var(--neutral-700);
+  --text-muted:     var(--neutral-500);
+  --text-faint:     var(--neutral-400);
+  --text-on-navy:   var(--paper);      /* body on navy */
+  --text-on-navy-muted: var(--neutral-300);
+  --text-on-accent: var(--white);
+  --text-accent:    var(--orange-500);
+
+  /* Borders */
+  --border-subtle:  var(--neutral-200);
+  --border-default: var(--neutral-300);
+  --border-strong:  var(--navy-900);
+  --border-on-navy: var(--navy-600);
+  --border-accent:  var(--orange-500);
+
+  /* Interaction */
+  --focus-ring:     var(--orange-500);
+  --link:           var(--orange-600);
+  --link-hover:     var(--orange-500);
+}

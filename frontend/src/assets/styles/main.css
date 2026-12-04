@@ -1,0 +1,9 @@
+/* AICG global stylesheet — AICG design system.
+   Token layer copied from the aicg-design skill; fonts self-hosted. */
+
+@import './fonts.css';
+@import './tokens/colors.css';
+@import './tokens/typography.css';
+@import './tokens/spacing.css';
+@import './tokens/effects.css';
+@import './base.css';

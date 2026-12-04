@@ -1,0 +1,28 @@
+fastapi>=0.115
+uvicorn[standard]>=0.32
+sqlalchemy[asyncio]>=2.0
+asyncpg>=0.30
+alembic>=1.14
+pydantic[email]>=2.9
+pydantic-settings>=2.6
+cryptography>=43.0
+python-dotenv>=1.0
+authlib>=1.6  # integrations validate id-tokens via joserfc (imported in api/auth.py)
+pyjwt>=2.9
+itsdangerous>=2.2
+python-multipart>=0.0.18
+slowapi>=0.1.9
+redis>=5  # rate-limit counter store shared across uvicorn workers (prod)
+python-docx>=1.1
+pdfplumber>=0.11
+pillow>=12  # direct dep: logo normalization (was transitive via pdfplumber)
+svgelements>=1.9  # SVG logo normalization: tight content bbox → viewBox rewrite
+
+# Dev / test
+pytest>=8.3
+anyio>=4.6
+httpx>=0.28
+pypdf>=4  # PDF post-processing (guide page-layout hint)
+weasyprint>=62  # WCR PDF renderers (system deps: pango — brew pango / apt libpango-1.0-0)
+mpxj>=13  # WCR schedule ingestion (bundles MPXJ jars; JVM required — brew openjdk / apt default-jre-headless)
+jpype1>=1.5  # Python↔JVM bridge for mpxj (used only in the ingest subprocess)

@@ -1,0 +1,47 @@
+/* ============================================================
+   AICG — Effects: radii, borders, shadows, blur, motion
+   The brand is architectural and precise: modest corner radii,
+   crisp hairline borders, cool navy-tinted shadows, and fast,
+   linear-ish motion with no bounce. The geometric mark is built
+   from hard 90°/45° angles, so surfaces stay near-square.
+   ============================================================ */
+
+:root {
+  /* Radii — restrained; the mark is angular */
+  --radius-xs:  3px;
+  --radius-sm:  6px;
+  --radius-md:  10px;   /* default card / control */
+  --radius-lg:  14px;
+  --radius-xl:  20px;
+  --radius-pill: 999px;
+
+  /* Border widths */
+  --border-hair:  1px;
+  --border-thin:  1.5px;
+  --border-thick: 2px;
+
+  /* Shadows — cool, navy-tinted, low-spread */
+  --shadow-xs:  0 1px 2px rgba(8, 19, 51, 0.06);
+  --shadow-sm:  0 1px 3px rgba(8, 19, 51, 0.08), 0 1px 2px rgba(8, 19, 51, 0.06);
+  --shadow-md:  0 4px 12px rgba(8, 19, 51, 0.10), 0 2px 4px rgba(8, 19, 51, 0.06);
+  --shadow-lg:  0 12px 28px rgba(8, 19, 51, 0.14), 0 4px 8px rgba(8, 19, 51, 0.08);
+  --shadow-xl:  0 24px 56px rgba(8, 19, 51, 0.20);
+  /* accent glow for primary emphasis */
+  --shadow-accent: 0 6px 18px rgba(231, 71, 21, 0.30);
+
+  /* Blur (glass over photography) */
+  --blur-sm: 6px;
+  --blur-md: 14px;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* @kind other */
+  --ease-out:      cubic-bezier(0.16, 1, 0.3, 1); /* @kind other */
+  --ease-in:       cubic-bezier(0.4, 0, 1, 1); /* @kind other */
+  --dur-fast:   120ms; /* @kind other */
+  --dur-normal: 200ms; /* @kind other */
+  --dur-slow:   320ms; /* @kind other */
+
+  /* Focus ring */
+  --ring-width: 3px; /* @kind spacing */
+  --ring-color: rgba(231, 71, 21, 0.45);
+}
